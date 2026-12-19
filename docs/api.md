@@ -13,4 +13,4 @@
 
 ## 后续接口
 
-`/auth`、`/knowledge-bases`、`/documents`、`/chat` 等按学习计划逐周落地；落地前先在本文档写清请求、成功响应、错误码和验收命令。
+`/auth`、`/knowledge-bases`、`/documents`、`/chat` 等按 `rag_daily.md` 逐周落地；落地前先在本文档写清请求、成功响应、错误码和验收命令。

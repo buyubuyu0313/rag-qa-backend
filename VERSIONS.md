@@ -1,4 +1,4 @@
-# VERSIONS · v2.0
+# VERSIONS · v0.1.0（第一版）
 
 基线日期 2026-12-19 ｜ 生效区间 2026-12-19 — 2027-04-10
 
@@ -11,9 +11,9 @@
 | PostgreSQL + pgvector | `pgvector/pgvector:pg17` | `127.0.0.1:5433 → 5432` |
 | Redis | `redis:8-alpine` | `127.0.0.1:6380 → 6379` |
 
-旧的 Milvus / etcd / MinIO / Ollama 方案已退出主线，不再由本仓 compose 管理。
+本仓 compose 只跑上面两个；Milvus / etcd / MinIO / Ollama 不在第一版里。
 
-## Python 依赖（v2.0，`.venv` 实测）
+## Python 依赖（v0.1.0，`.venv` 实测）
 
 | 依赖 | 版本 | 用途 |
 |---|---|---|
@@ -42,4 +42,4 @@
 
 | 日期 | 版本 | 变更 |
 |---|---|---|
-| 2026-12-19 | v2.0 | 推倒重建：目录改为 `app/`（main / core / routers）+ `tests/`；compose 换为 pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖换成 FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 重建，pytest 2 passed、ruff 全过、pip check 无冲突 |
+| 2026-12-19 | v0.1.0 | 第一版骨架：`app/`（main / core / routers）+ `tests/`（2 个测试）；compose：pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖：FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 新建，pytest 2 passed、ruff 全过、pip check 无冲突 |

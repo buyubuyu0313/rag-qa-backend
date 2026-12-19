@@ -1,8 +1,8 @@
 # rag-qa-backend · RAG 知识库问答后端
 
-> 状态：**进行中**（2026-12-19 起）｜学习计划：`/Users/mac/rag-qa-backend/rag_daily.md`
+> 状态：**进行中**（2026-12-19 起）｜版本：**v0.1.0（第一版）**｜学习计划：`/Users/mac/rag-qa-backend/rag_daily.md`
 > 起点 2026-12-21，寒假全职冲刺 2027-01-18 — 2027-02-28，2/28 冻结。
-> 本仓在 `/Users/mac/rag-qa-backend`（`rag_daily.md` 就在本仓里）。2026-12-19 重新开始：新名 `rag-qa-backend`、新库 `rag_qa`、新容器 `rag-qa-postgres` / `rag-qa-redis`、新 GitHub / Gitee 仓。
+> 本仓在 `/Users/mac/rag-qa-backend`（`rag_daily.md` 就在本仓里）。2026-12-19 第一版：库 `rag_qa`、容器 `rag-qa-postgres` / `rag-qa-redis`、GitHub / Gitee 仓 `rag-qa-backend`。
 
 ## 目标
 
