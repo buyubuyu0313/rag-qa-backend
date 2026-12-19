@@ -11,7 +11,18 @@
 | PostgreSQL + pgvector | `pgvector/pgvector:pg17` | `127.0.0.1:5433 → 5432` |
 | Redis | `redis:8-alpine` | `127.0.0.1:6380 → 6379` |
 
-本仓 compose 只跑上面两个；Milvus / etcd / MinIO / Ollama 不在第一版里。
+本仓 compose 只跑上面两个；Milvus / etcd / MinIO 不在第一版里。Ollama 跑在本机（不进 compose）。
+
+## 本地模型与 RAG 编排（第一版，0 元）
+
+| 用途 | 用什么 | 说明 |
+|---|---|---|
+| LLM | Ollama `qwen3.5:4b` | 本机已有 |
+| embedding | Ollama `bge-m3` | 1024 维，`ollama pull bge-m3` |
+| rerank | `BAAI/bge-reranker-v2-m3` | LangChain `CrossEncoderReranker` 本地跑 |
+| RAG 编排 | LangChain | `langchain-ollama`、`langchain-text-splitters`、`langchain-community`、LCEL |
+
+LangChain 相关依赖按学习计划在 W3–W4 装，装完再补进下面的依赖表。
 
 ## Python 依赖（v0.1.0，`.venv` 实测）
 
@@ -42,4 +53,4 @@
 
 | 日期 | 版本 | 变更 |
 |---|---|---|
-| 2026-12-19 | v0.1.0 | 第一版骨架：`app/`（main / core / routers）+ `tests/`（2 个测试）；compose：pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖：FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 新建，pytest 2 passed、ruff 全过、pip check 无冲突 |
+| 2026-12-19 | v0.1.0 | 第一版骨架：`app/`（main / core / routers）+ `tests/`（2 个测试）；compose：pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖：FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 新建，pytest 2 passed、ruff 全过、pip check 无冲突；本地模型 Ollama（qwen3.5:4b / bge-m3 / bge-reranker-v2-m3）+ RAG 编排 LangChain，预算 0 元 |

@@ -8,15 +8,15 @@
 
 做出一个可公网访问、可评测、能讲清的 RAG 知识库问答后端：注册登录 + JWT 刷新 + 角色权限、知识库与文档上传（PDF/MD/TXT）、异步解析切片与向量化、混合检索 + 重排 + 引用来源、`/chat` SSE 流式回答 + 会话历史、Redis 限流缓存、统一错误与日志、测试与部署。
 
-**本期不做**：Agent、GraphRAG、微调、本地模型/显卡、K8s、Kafka、Elasticsearch；不碰 `RAG_GuangxiQA`。
+**本期不做**：Agent、GraphRAG、微调、K8s、Kafka、Elasticsearch；不碰 `RAG_GuangxiQA`。
 
 ## 技术栈
 
 - API：FastAPI + Pydantic v2 + SQLAlchemy 2.0（先同步）+ Alembic
 - 存储：PostgreSQL 17 + pgvector（宿主 `127.0.0.1:5433`）、Redis 8（宿主 `127.0.0.1:6380`）
-- 异步与调用：ARQ（文档解析/切片/向量化）、httpx（LLM / embedding / rerank API）
+- 异步与调用：ARQ（文档解析/切片/向量化）、httpx（外部请求 / 测试客户端）、LangChain（RAG 编排：loaders / splitter / OllamaEmbeddings / PGVector / LCEL）
 - 测试与工具：pytest + httpx TestClient + ruff + Docker Compose + Nginx
-- 外部 API：LLM（DeepSeek / 通义 / 智谱其一）、embedding（bge-m3）、rerank（bge-reranker）；统一封装，测试里 mock，预算上限 100 元
+- 本地模型（Ollama，0 元）：LLM `qwen3.5:4b`、embedding `bge-m3`（1024 维）、rerank `bge-reranker-v2-m3`；统一封装在 `app/rag/`，测试里 mock
 
 ## 目录（按功能长，不提前建空壳）
 
