@@ -29,6 +29,14 @@ check_env_guard() {
 check_env_guard
 echo "密钥检查：.env 未进 Git ✓"
 
+# rag_daily.md 是个人计划：永不上远端。若被 Git 跟踪，只把它从索引拿掉（本地文件保留），
+# 不中断其它内容的推送。
+if git ls-files --error-unmatch rag_daily.md >/dev/null 2>&1; then
+  echo "! rag_daily.md 被 Git 跟踪 → 不推它：git rm --cached rag_daily.md（本地文件保留，其它照推）"
+  git rm --cached --quiet rag_daily.md
+  git commit -q -m "chore: 不再跟踪 rag_daily.md（个人计划，本地保留）" || true
+fi
+
 echo "→ 推 Gitee ..."
 if ! git push origin HEAD; then
   echo "✗ Gitee 推送失败：检查网络或 Gitee 权限"
