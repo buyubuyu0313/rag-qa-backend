@@ -57,4 +57,4 @@ LangChain 依赖 2026-12-19 已提前装好（原计划 W3–W4），见下表�
 
 | 日期 | 版本 | 变更 |
 |---|---|---|
-| 2026-12-19 | v0.1.0 | 第一版骨架：`app/`（main / core / routers）+ `tests/`（2 个测试）；compose：pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖：FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 新建，pytest 2 passed、ruff 全过、pip check 无冲突；本地模型 Ollama（qwen3.5:4b / bge-m3 / bge-reranker-v2-m3）+ RAG 编排 LangChain，预算 0 元；提前装 LangChain 依赖并 smoke test（OllamaEmbeddings 1024 维 / ChatOllama 正常） |
+| 2026-12-19 | v0.1.0 | 第一版骨架：`app/`（main / core / routers）+ `tests/`（5 个测试）；compose：pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖：FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 新建，pytest 5 passed、ruff 全过、pip check 无冲突；本地模型 Ollama（qwen3.5:4b / bge-m3 / bge-reranker-v2-m3）+ RAG 编排 LangChain，预算 0 元；提前装 LangChain 依赖并 smoke test（OllamaEmbeddings 1024 维 / ChatOllama 正常） |

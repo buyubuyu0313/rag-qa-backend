@@ -10,7 +10,8 @@ __pycache__/
 .env
 
 # 数据与产物
-out/
+out/*
+!out/.gitkeep
 data/*.pdf
 data/*.csv
 data/*.docx
