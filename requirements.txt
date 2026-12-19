@@ -8,3 +8,7 @@ pgvector
 redis
 arq
 httpx
+langchain-core
+langchain-ollama
+langchain-text-splitters
+langchain-community
