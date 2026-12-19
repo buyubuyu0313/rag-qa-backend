@@ -40,7 +40,7 @@ rag-qa-backend/
 ├── VERSIONS.md / bug_note.md / README.md
 ```
 
-后续按学习计划长：W1 起加 `app/schemas/`、`app/core/{exceptions,logging}.py`；W2 加 `app/db/`、`app/models/`、`app/services/`、`alembic/`；W3—W4 加 `app/rag/`；W5 加 `app/workers/`、`app/rag/retrieval.py`、`app/rag/rerank.py`；W6 加 `Dockerfile`、Nginx 配置与部署脚本。
+后续按学习计划长（RAG 周次 W1 = 2026-12-20 — 12-26 起）：W5 起加 `app/schemas/`、`app/core/{exceptions,logging}.py`；W6 加 `app/db/`、`app/models/`、`app/services/`、`alembic/`；W7—W8 加 `app/rag/`；W9 加 `app/workers/`、`app/rag/retrieval.py`、`app/rag/rerank.py`；W10 加 `Dockerfile`、Nginx 配置与部署脚本。
 
 ## 快速开始
 
