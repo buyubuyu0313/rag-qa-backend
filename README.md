@@ -64,5 +64,6 @@ curl -s http://127.0.0.1:8001/health
 - `.env` 不准进 Git：`scripts/push-all.sh` 会查；发现 `.env` 被跟踪/暂存会直接拒绝。
 - 每天收尾写日志 + `git commit`；坑记 `docs/notes.md` 与 `bug_note.md`。
 - 记录分仓：蓝桥在 `/Users/mac/LanQiao_LianXi`，本仓只记 RAG 后端。
+- 3 月维护期加练：`practice/rag_handwritten/` 手搓一版 RAG 核心（不用 LangChain，同一套 Ollama），跟主线 LangChain 版对照；不写第二套后端。
 - 依赖变更同步 `requirements*.txt`、`requirements.lock.txt`、`VERSIONS.md`。
 - 每天开工可跑 `bash scripts/check_env.sh`，确认 Docker、端口、`.venv` 导入都正常。
