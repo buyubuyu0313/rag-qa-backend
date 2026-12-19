@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic-settings
+sqlalchemy
+alembic
+psycopg[binary]
+pgvector
+redis
+arq
+httpx

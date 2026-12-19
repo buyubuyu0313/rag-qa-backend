@@ -1,0 +1,45 @@
+# VERSIONS · v2.0
+
+基线日期 2026-12-19 ｜ 生效区间 2026-12-19 — 2027-04-10
+
+规则：一行一改，升级另起一行，不覆盖旧行。改这里的同时必须改 `requirements.txt` / `requirements-dev.txt`；精确清单以 `requirements.lock.txt` 为准。
+
+## 容器镜像（docker-compose.yml 锁定）
+
+| 组件 | 镜像 | 宿主端口 |
+|---|---|---|
+| PostgreSQL + pgvector | `pgvector/pgvector:pg17` | `127.0.0.1:5433 → 5432` |
+| Redis | `redis:8-alpine` | `127.0.0.1:6380 → 6379` |
+
+旧的 Milvus / etcd / MinIO / Ollama 方案已退出主线，不再由本仓 compose 管理。
+
+## Python 依赖（v2.0，`.venv` 实测）
+
+| 依赖 | 版本 | 用途 |
+|---|---|---|
+| fastapi | 0.168.3 | 接口框架 |
+| uvicorn | 0.58.0 | ASGI 运行，端口 8001 |
+| pydantic | 2.14.4 | 请求响应校验（随 fastapi） |
+| pydantic-settings | 2.16.4 | 读取 `.env` 配置 |
+| sqlalchemy | 2.1.10 | ORM（先用同步） |
+| alembic | 1.20.1 | 数据库迁移 |
+| psycopg[binary] | 3.3.10 | PostgreSQL 驱动 |
+| pgvector | 0.5.1 | SQLAlchemy 向量类型 |
+| redis | 5.3.1 | 缓存/限流/队列连接（arq 要求 `<6`） |
+| arq | 0.28.0 | 异步任务队列 |
+| httpx | 0.29.0 | 调外部 API 与测试客户端 |
+| pytest | 9.2.0 | 测试（开发） |
+| ruff | 0.17.8 | 静态检查（开发） |
+
+完整清单见 `requirements.lock.txt`（36 个包，含开发依赖）。一致性校验：`pip check` → `No broken requirements found`。
+
+## 本机环境
+
+- Python 3.11.9（`.venv`）
+- Docker Desktop
+
+## 变更记录
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-19 | v2.0 | 推倒重建：目录改为 `app/`（main / core / routers）+ `tests/`；compose 换为 pgvector/pgvector:pg17（5433）+ redis:8-alpine（6380）；依赖换成 FastAPI + SQLAlchemy 2.x + Alembic + psycopg + pgvector + Redis + ARQ + httpx + pytest + ruff；`.venv` 重建，pytest 2 passed、ruff 全过、pip check 无冲突 |
