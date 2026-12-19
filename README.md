@@ -1,6 +1,6 @@
 # rag-qa-backend · RAG 知识库问答后端
 
-> 状态：**进行中**（2026-12-19 起）｜学习计划：`/Users/mac/ChengGongZhiLu/学习计划.md`
+> 状态：**进行中**（2026-12-19 起）｜学习计划：`/Users/mac/Py_Projects_3.11/学习计划.md`
 > 起点 2026-12-21，寒假全职冲刺 2027-01-18 — 2027-02-28，2/28 冻结。
 > 本仓是 `/Users/mac/Py_Projects_3.11` 唯一项目。2026-12-19 重新开始：新名 `rag-qa-backend`、新库 `rag_qa`、新容器 `rag-qa-postgres` / `rag-qa-redis`、新 GitHub / Gitee 仓。
 
