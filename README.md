@@ -27,7 +27,7 @@ rag-qa-backend/
 │   ├── core/config.py       # pydantic-settings
 │   └── routers/health.py    # GET /health
 ├── tests/                   # pytest + httpx
-├── scripts/                 # check_env.sh、test.sh、commit.sh、push-all.sh
+├── scripts/                 # check_env.sh、test.sh、push-all.sh
 ├── docs/
 │   ├── api.md               # 接口契约：先改这里，再改代码，最后补测试
 │   ├── notes.md             # 四栏笔记
@@ -61,8 +61,8 @@ curl -s http://127.0.0.1:8001/health
 ## 规则
 
 - 改接口先改 `docs/api.md`，再改 `app/`，最后补 `tests/`；`bash scripts/test.sh` 全绿才算完成。
-- `.env` 不准进 Git：`scripts/commit.sh` 和 `scripts/push-all.sh` 都会查；发现 `.env` 被跟踪/暂存会直接拒绝。
-- 每天收尾写日志 + `bash scripts/commit.sh "说明"`（先查 `.env` 不进 Git → 跑测试 → commit；只提交不推送）；坑记 `docs/notes.md` 与 `bug_note.md`。
+- `.env` 不准进 Git：`scripts/push-all.sh` 会查；发现 `.env` 被跟踪/暂存会直接拒绝。
+- 每天收尾写日志 + `git commit`；坑记 `docs/notes.md` 与 `bug_note.md`。
 - 记录分仓：蓝桥在 `/Users/mac/LanQiao_LianXi`，本仓只记 RAG 后端。
 - 依赖变更同步 `requirements*.txt`、`requirements.lock.txt`、`VERSIONS.md`。
 - 每天开工可跑 `bash scripts/check_env.sh`，确认 Docker、端口、`.venv` 导入都正常。

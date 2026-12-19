@@ -4,11 +4,30 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 echo "仓库：$(basename "$PWD")"
 
-if git ls-files --error-unmatch .env >/dev/null 2>&1; then
-  echo "✗ .env 被 Git 跟踪，先 git rm --cached .env 再推"
-  exit 1
-fi
-echo "密钥检查：.env 未被跟踪"
+check_env_guard() {
+  local bad
+  bad="$(git ls-files | grep -E '(^|/)\.env(\.|$)' | grep -v '\.env\.example$' || true)"
+  if [ -n "$bad" ]; then
+    echo "✗ 有 .env 类文件被 Git 跟踪，禁止推送："
+    echo "$bad" | sed 's/^/   /'
+    echo "  处理：git rm --cached <文件>"
+    exit 1
+  fi
+  bad="$(git diff --cached --name-only | grep -E '(^|/)\.env(\.|$)' | grep -v '\.env\.example$' || true)"
+  if [ -n "$bad" ]; then
+    echo "✗ 暂存区里有 .env 类文件，禁止推送："
+    echo "$bad" | sed 's/^/   /'
+    echo "  处理：git restore --staged <文件>"
+    exit 1
+  fi
+  if [ -e .env ] && ! git check-ignore -q .env; then
+    echo "✗ .env 没有被 .gitignore 忽略，禁止推送"
+    exit 1
+  fi
+}
+
+check_env_guard
+echo "密钥检查：.env 未进 Git ✓"
 
 echo "→ 推 Gitee ..."
 if ! git push origin HEAD; then
