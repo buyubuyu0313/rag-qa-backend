@@ -20,3 +20,6 @@ data/*.txt
 .idea/
 .vscode/
 .DS_Store
+
+# 个人每日计划（不随公开仓库提交）
+rag_daily.md

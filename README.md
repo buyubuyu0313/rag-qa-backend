@@ -1,8 +1,8 @@
 # rag-qa-backend · RAG 知识库问答后端
 
-> 状态：**进行中**（2026-12-19 起）｜学习计划：`/Users/mac/Py_Projects_3.11/rag_daily.md`
+> 状态：**进行中**（2026-12-19 起）｜学习计划：`/Users/mac/rag-qa-backend/rag_daily.md`
 > 起点 2026-12-21，寒假全职冲刺 2027-01-18 — 2027-02-28，2/28 冻结。
-> 本仓是 `/Users/mac/Py_Projects_3.11` 唯一项目。2026-12-19 重新开始：新名 `rag-qa-backend`、新库 `rag_qa`、新容器 `rag-qa-postgres` / `rag-qa-redis`、新 GitHub / Gitee 仓。
+> 本仓在 `/Users/mac/rag-qa-backend`（`rag_daily.md` 就在本仓里）。2026-12-19 重新开始：新名 `rag-qa-backend`、新库 `rag_qa`、新容器 `rag-qa-postgres` / `rag-qa-redis`、新 GitHub / Gitee 仓。
 
 ## 目标
 
@@ -45,7 +45,7 @@ rag-qa-backend/
 ## 快速开始
 
 ```bash
-cd /Users/mac/Py_Projects_3.11/rag-qa-backend
+cd /Users/mac/rag-qa-backend
 source .venv/bin/activate
 docker compose up -d
 bash scripts/check_env.sh
